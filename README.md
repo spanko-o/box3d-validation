@@ -1,5 +1,7 @@
 # Box3D Video Demos
 
+- [Construction barriers: reference image and generated video](https://spanko-o.github.io/box3d-validation/reference-results/#construction-barriers)
+
 - [Reference images and generated videos](https://spanko-o.github.io/box3d-validation/reference-results/)
 
 - [Reference data: selected falling-object clips and cross-time references](https://spanko-o.github.io/box3d-validation/reference-data/)
