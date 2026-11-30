@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>参考图与 HDMap 控制</title>
+<style>
+:root{color-scheme:light;--ink:#182e34;--muted:#576b70;--line:#dce5e5;--accent:#075e72}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#f5f7f7;color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans CJK SC",sans-serif}
+main{max-width:1720px;padding:20px 28px 60px;margin:auto}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#073b48}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:9px 22px;padding:12px 0;background:#f5f7f7;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+.nav .home{margin-right:10px}.legend{margin:16px 0 6px;color:var(--muted);font-size:14px}
+.group{margin-top:32px}.group h2{font-size:21px;font-weight:600;margin:0 0 16px}
+.case{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:24px}
+.case h3{font-size:17px;font-weight:600;margin:0;padding:15px 18px}
+video{display:block;width:100%;height:auto;aspect-ratio:2144/528;object-fit:contain;background:#101319}
+details{padding:10px 18px 12px}summary{cursor:pointer;color:var(--accent);width:fit-content;font-size:14px}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.caption{margin-top:14px;max-width:1100px}.caption h4{font-size:13px;color:var(--muted);margin:0 0 4px;font-weight:600}
+.caption p{margin:0;overflow-wrap:anywhere;font-size:14px}.source-links{font-size:12px;margin-top:14px}
+@media(max-width:700px){main{padding:10px 10px 35px}.nav{position:static;gap:8px 16px}.nav .home{flex-basis:100%}.legend{font-size:12px}.case h3{font-size:15px;padding:12px}.group h2{font-size:19px}.case{margin-bottom:18px}details{padding:10px 12px}html{scroll-padding-top:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main>
+<nav class="nav" aria-label="场景分类"><a class="home" href="../">← 所有展示</a><a href="#vehicles">车辆</a><a href="#people">人物</a><a href="#animals">动物</a><a href="#machinery">工程车辆</a><a href="#cargo">异物掉落</a><a href="#construction">施工区域</a><a href="#multiple">双对象参考</a></nav>
+<p class="legend">参考图 ｜ 生成视频 ｜ HDMap + 3D 框</p>
+<section id="vehicles" class="group" aria-labelledby="heading-vehicles"><h2 id="heading-vehicles">车辆</h2><article class="case" id="case-00">
+<h3>黄色出租车：完整侧身驶过路口</h3>
+<video controls playsinline loop preload="none" poster="posters/000000_01_taxi.jpg" aria-label="黄色出租车：完整侧身驶过路口" data-src="videos/000000_01_taxi.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A bright yellow Ford Crown Victoria taxi with a black front bumper guard, a large roof advertising sign and black taxi door markings. The taxi drives slowly across the junction from right to left, showing its full side profile and roof sign.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Yellow_Taxi_Ford_Crown_Victoria_%28side%29_%281%29.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-01">
+<h3>复古甲壳虫：前侧视角穿过路口</h3>
+<video controls playsinline loop preload="none" poster="posters/000001_02_beetle.jpg" aria-label="复古甲壳虫：前侧视角穿过路口" data-src="videos/000001_02_beetle.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A single compact car. The compact car drives slowly across the junction from left to right on a slightly approaching diagonal, revealing its rounded front and full side.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Blue_Volkswagen_Beetle_side_view.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-02">
+<h3>复古小车：斜侧视角通过社区路口</h3>
+<video controls playsinline loop preload="none" poster="posters/000002_03_mini.jpg" aria-label="复古小车：斜侧视角通过社区路口" data-src="videos/000002_03_mini.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A neighborhood junction with traffic signals, broad pedestrian crossings, sidewalks and low-rise buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A single compact car. The small car drives slowly across the neighborhood junction from right to left on a gently receding diagonal, with its entire body in view.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:MINI_Classic_Tartan_Red_%281%29.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-03">
+<h3>方形越野车：侧身通过砖楼路口</h3>
+<video controls playsinline loop preload="none" poster="posters/000003_04_suv.jpg" aria-label="方形越野车：侧身通过砖楼路口" data-src="videos/000003_04_suv.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A black Mercedes-AMG G 63 SUV with a tall squared body, round headlights, a vertical-bar grille and silver multi-spoke wheels. The SUV drives slowly from right to left across the junction on a gently receding diagonal, showing its boxy body, side windows and wheels.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Mercedes-AMG_G_63_W453A_black_%281%29.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-04">
+<h3>救护车：侧面条纹完整可见</h3>
+<video controls playsinline loop preload="none" poster="posters/000004_05_ambulance.jpg" aria-label="救护车：侧面条纹完整可见" data-src="videos/000004_05_ambulance.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A white Ford F-Series box ambulance with a red and yellow horizontal stripe, red lettering and blue Star of Life marks. The ambulance drives slowly across the broad junction from left to right, displaying its side markings, cab and entire rear body.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:FDNY_Ford_F-Series_white_ambulance.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-05">
+<h3>警车：路边前侧三分之四视角</h3>
+<video controls playsinline loop preload="none" poster="posters/000005_06_police_car.jpg" aria-label="警车：路边前侧三分之四视角" data-src="videos/000005_06_police_car.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A quieter side road beside a large stone building, with a nearby pedestrian crossing and open space ahead. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A black-and-white Ford Crown Victoria police sedan with large police door lettering and a roof light bar. The police car stays parked diagonally at the right roadside, with its front, side doors and roof light bar visible as the viewpoint slowly approaches.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Cambridge_MA_Police_Cruiser_%282009%29_new2.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-06">
+<h3>双色露营车：整段侧身驶过路口</h3>
+<video controls playsinline loop preload="none" poster="posters/000006_07_camper.jpg" aria-label="双色露营车：整段侧身驶过路口" data-src="videos/000006_07_camper.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A neighborhood junction with traffic signals, broad pedestrian crossings, sidewalks and low-rise buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A mint-green and white Volkswagen T1 camper van with a split windshield, round headlights, a large front badge and a raised pop-up roof. The camper drives slowly across the junction from left to right, exposing the full side of its two-tone body and raised roof.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:VW_Camper.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-07">
+<h3>厢式车：侧身缓行通过街角</h3>
+<video controls playsinline loop preload="none" poster="posters/000007_08_van.jpg" aria-label="厢式车：侧身缓行通过街角" data-src="videos/000007_08_van.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A plain white high-roof Ford Transit passenger van with long dark side windows, black bumpers and dark wheels. The van drives slowly across the intersection from left to right on a shallow diagonal, with its cab and long side panel visible.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Ford_Transit_350_Mk_IV_Oxford_White_%281%29.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-23">
+<h3>黑色越野车：参考图替换</h3>
+<video controls playsinline loop preload="none" poster="posters/000023_reference_swap_suv_black.jpg" aria-label="黑色越野车：参考图替换" data-src="videos/000023_reference_swap_suv_black.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A single SUV drives slowly from right to left across the junction on a gently receding diagonal.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Mercedes-AMG_G_63_W453A_black_%281%29.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-25">
+<h3>红色越野车：参考图替换</h3>
+<video controls playsinline loop preload="none" poster="posters/000025_reference_swap_suv_red.jpg" aria-label="红色越野车：参考图替换" data-src="videos/000025_reference_swap_suv_red.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A single SUV drives slowly from right to left across the junction on a gently receding diagonal.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:2013_Jeep_Wrangler_Sahara,_Rear_Right,_04-10-2021.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article></section>
+<section id="people" class="group" aria-labelledby="heading-people"><h2 id="heading-people">人物</h2><article class="case" id="case-08">
+<h3>近景消防员：正面全身挥手</h3>
+<video controls playsinline loop preload="none" poster="posters/000008_09_firefighter.jpg" aria-label="近景消防员：正面全身挥手" data-src="videos/000008_09_firefighter.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A firefighter wearing a yellow helmet, clear face shield, dark navy protective jacket and trousers with wide silver reflective bands, black gloves and black boots. The firefighter stands near the left edge of the approaching lane, faces the slowly approaching viewpoint and waves one hand.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Firefighter_2.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-09">
+<h3>近景工装人员：全身指引通行</h3>
+<video controls playsinline loop preload="none" poster="posters/000009_10_road_worker.jpg" aria-label="近景工装人员：全身指引通行" data-src="videos/000009_10_road_worker.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad urban avenue passing beneath a concrete road bridge, with sidewalks and distant commercial buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A road worker wearing a white hard hat, a bright orange vest with silver reflective strips, a light blue short-sleeved shirt, gray jeans, dark gloves and gray work boots. The road worker stands near the right edge of the lane and makes a slow guiding gesture with one arm.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Orl%C3%A9ans_chantier_tram_B_construction_voie_09.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-10">
+<h3>警察：正面全身举手示停</h3>
+<video controls playsinline loop preload="none" poster="posters/000010_11_police_person.jpg" aria-label="警察：正面全身举手示停" data-src="videos/000010_11_police_person.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A quieter side road beside a large stone building, with a nearby pedestrian crossing and open space ahead. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A police officer wearing a dark navy uniform jacket and trousers, a dark peaked cap, black shoes, a black duty belt, a silver star-shaped chest badge and eyeglasses. The officer stands ahead near the junction and raises an open palm to signal approaching traffic to stop.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Policeman_of_the_SFPD_-_San_Francisco.JPG" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-11">
+<h3>黄雨衣行人：完整侧身过街</h3>
+<video controls playsinline loop preload="none" poster="posters/000011_12_ordinary_person.jpg" aria-label="黄雨衣行人：完整侧身过街" data-src="videos/000011_12_ordinary_person.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A person wearing a bright yellow hooded raincoat, dark blue jeans and dark shoes. The person walks naturally across the street from right to left while the approaching viewpoint stays safely behind.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Gabriel_walking_in_the_rain_at_dusk,_Roma_Avenue,_Lisbon,_Portugal_julesvernex2.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article></section>
+<section id="animals" class="group" aria-labelledby="heading-animals"><h2 id="heading-animals">动物</h2><article class="case" id="case-12">
+<h3>长颈鹿：完整侧身与四肢</h3>
+<video controls playsinline loop preload="none" poster="posters/000012_13_giraffe.jpg" aria-label="长颈鹿：完整侧身与四肢" data-src="videos/000012_13_giraffe.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A giraffe with a very long neck, a tan coat with dark brown polygonal patches, pale lower legs, small horn-like ossicones, a short dark mane and a dark-tufted tail. The single giraffe walks across the road from right to left with a natural gait while the viewpoint approaches slowly.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Giraffe_Standing_Lupande_Zambia_Jul23_A7C_06176.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-13">
+<h3>大象：近景侧身过街</h3>
+<video controls playsinline loop preload="none" poster="posters/000013_14_elephant.jpg" aria-label="大象：近景侧身过街" data-src="videos/000013_14_elephant.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A large gray African elephant with broad ears, two pale tusks, a long trunk, thick legs and a short tail. The single elephant walks naturally across the road from left to right while the slowly moving viewpoint remains behind it.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Elephant_side-view_Kruger.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-14">
+<h3>斑马：近景完整侧面</h3>
+<video controls playsinline loop preload="none" poster="posters/000014_15_zebra.jpg" aria-label="斑马：近景完整侧面" data-src="videos/000014_15_zebra.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A straight residential avenue with leafy trees, wide sidewalks and a low-rise office building under overcast daylight. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A zebra with black and white stripes, a short upright mane, slender striped legs and a dark-tipped tail. The single zebra walks across the street from right to left, keeping its stripes consistent through the motion.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Standing_zebra_at_Nairobi_National_Park.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-15">
+<h3>马：侧面横穿社区街道</h3>
+<video controls playsinline loop preload="none" poster="posters/000015_16_horse.jpg" aria-label="马：侧面横穿社区街道" data-src="videos/000015_16_horse.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A quiet two-way neighborhood street lined with leafy trees, sidewalks and low-rise buildings under soft daylight. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A single horse. The single horse walks naturally across the street from left to right, showing its entire side and all four legs.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:WM_Nafis_-_Arabian_horse.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-16">
+<h3>近景小猪：完整侧身</h3>
+<video controls playsinline loop preload="none" poster="posters/000016_17_pig.jpg" aria-label="近景小猪：完整侧身" data-src="videos/000016_17_pig.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A reddish-brown domestic pig with a rounded body, a short bristly coat, large triangular ears, short legs and a long snout. The single pig walks across the road from right to left at close range while the viewpoint approaches very slowly.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Mudchute_farm_pig_side.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-17">
+<h3>近景金毛犬：完整侧身</h3>
+<video controls playsinline loop preload="none" poster="posters/000017_18_dog.jpg" aria-label="近景金毛犬：完整侧身" data-src="videos/000017_18_dog.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A single dog. The single dog walks across the street from left to right, keeping a comfortable distance ahead of the slowly approaching viewpoint.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Golden_Retriever_puppy_standing.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article></section>
+<section id="machinery" class="group" aria-labelledby="heading-machinery"><h2 id="heading-machinery">工程车辆</h2><article class="case" id="case-18">
+<h3>多轴吊车：完整长车身横向驶过</h3>
+<video controls playsinline loop preload="none" poster="posters/000018_19_mobile_crane.jpg" aria-label="多轴吊车：完整长车身横向驶过" data-src="videos/000018_19_mobile_crane.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A large orange and yellow multi-axle mobile crane with a long folded lattice jib and telescopic boom carried above its chassis and green lower side panels. The mobile crane drives very slowly across the broad junction from right to left, showing its entire long chassis, multiple axles and stowed boom.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Liebherr_mobile_crane_in_Munich.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-19">
+<h3>泵车：斜侧面底盘与完整展开臂架</h3>
+<video controls playsinline loop preload="none" poster="posters/000019_20_concrete_pump.jpg" aria-label="泵车：斜侧面底盘与完整展开臂架" data-src="videos/000019_20_concrete_pump.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad urban avenue passing beneath a concrete road bridge, with sidewalks and distant commercial buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A yellow three-axle concrete pump truck with a long red articulated boom raised diagonally in a partly folded position and deployed outriggers. The concrete pump truck remains parked diagonally in a roadside work area, with its side chassis, deployed outriggers and entire raised red articulated boom visible.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Putzmeister_M43_Concrete_Pump_Truck_01.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-20">
+<h3>道路清扫车：侧面刷盘与车体</h3>
+<video controls playsinline loop preload="none" poster="posters/000020_21_street_sweeper.jpg" aria-label="道路清扫车：侧面刷盘与车体" data-src="videos/000020_21_street_sweeper.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A neighborhood junction with traffic signals, broad pedestrian crossings, sidewalks and low-rise buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A yellow street-sweeper truck with an enclosed rear hopper, a silver exhaust stack and large circular brushes beneath its chassis and rear. The street sweeper moves very slowly across the junction from right to left, showing its cab, side brushes and rear body.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:LADPW_street_sweeper.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-21">
+<h3>履带挖掘机：完整侧面与铲斗</h3>
+<video controls playsinline loop preload="none" poster="posters/000021_22_excavator.jpg" aria-label="履带挖掘机：完整侧面与铲斗" data-src="videos/000021_22_excavator.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A straight residential avenue with leafy trees, wide sidewalks and a low-rise office building under overcast daylight. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A yellow tracked excavator with a black glazed cab, an articulated yellow arm, a dark bucket and steel crawler tracks. The tracked excavator remains parked diagonally at the right roadside, showing its full side, tracks, cab, articulated arm and bucket.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Komatsu_PC138US_Leign%C3%A9_86_2013.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article></section>
+<section id="cargo" class="group" aria-labelledby="heading-cargo"><h2 id="heading-cargo">异物掉落</h2><article class="case" id="case-22">
+<h3>车顶床垫：斜后侧看车身与载物：掉落</h3>
+<video controls playsinline loop preload="none" poster="posters/000022_23_cargo_mattress_drop.jpg" aria-label="车顶床垫：斜后侧看车身与载物：掉落" data-src="videos/000022_23_cargo_mattress_drop.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects. The crossing hatchback initially carries one white rectangular mattress on its roof. This mattress slides backward off the roof, falls onto the road behind the hatchback, bends on impact and comes to rest.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">At the start, a silver compact five-door hatchback carries one large white rectangular mattress lying flat on its roof. The hatchback drives slowly across the junction on a receding diagonal. The white rectangular mattress slides backward off the roof, falls onto the road behind the hatchback, bends on impact and comes to rest as the hatchback continues forward. The vehicle is seen from its rear quarter, with its side clearly visible.</p></div><div class="source-links"><a href="https://abedderworld.com/blog/how-to-tie-a-mattress-to-your-car/" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-24">
+<h3>车顶梯子：斜后侧看车身与载物：掉落</h3>
+<video controls playsinline loop preload="none" poster="posters/000024_25_cargo_ladder_drop.jpg" aria-label="车顶梯子：斜后侧看车身与载物：掉落" data-src="videos/000024_25_cargo_ladder_drop.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">An overcast urban intersection bordered by brick buildings, trees and sidewalks. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects. The crossing van initially carries silver extension ladders stacked horizontally on its roof rack. The uppermost silver extension ladder slides backward off the rack and falls onto the road behind the van, where it comes to rest. The remaining ladders stay on the roof rack.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">At the start, a white high-roof panel van carries silver metal extension ladders stacked horizontally on its roof rack. The van drives slowly across the junction on a receding diagonal. The uppermost silver extension ladder slides backward off the roof rack, falls onto the road behind the van and comes to rest. The remaining ladders stay on the roof rack as the van continues forward. The vehicle is seen from its rear quarter, with its side clearly visible.</p></div><div class="source-links"><a href="https://www.sprinter-forum.de/viewtopic.php?t=10546" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-26">
+<h3>载桶货车：斜后侧看车身与载物：掉落</h3>
+<video controls playsinline loop preload="none" poster="posters/000026_27_cargo_barrels_drop.jpg" aria-label="载桶货车：斜后侧看车身与载物：掉落" data-src="videos/000026_27_cargo_barrels_drop.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A neighborhood junction with traffic signals, broad pedestrian crossings, sidewalks and low-rise buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects. The crossing flatbed truck initially carries a stack of steel drums with yellow ends. One of these steel drums at the rear of the stack slips off the flatbed, falls onto the road behind the truck and rolls to a stop. The other drums remain on the flatbed.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">At the start, a blue cab-over flatbed truck with a yellow front panel carries a tall stack of steel drums with bright yellow circular ends. The truck drives slowly across the junction on a receding diagonal. One steel drum with yellow ends at the rear of the stack slips off the flatbed, falls onto the road behind the truck and rolls to a stop. The other drums remain on the flatbed as the truck continues forward. The vehicle is seen from its rear quarter, with its side clearly visible.</p></div><div class="source-links"><a href="https://barrelwarmer.com/blogs/news/mastering-the-art-of-shipping-drums-tips-and-tricks-for-safe-transport" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-27">
+<h3>带备胎越野车：斜后侧看车身与载物：掉落</h3>
+<video controls playsinline loop preload="none" poster="posters/000027_29_cargo_tire_drop.jpg" aria-label="带备胎越野车：斜后侧看车身与载物：掉落" data-src="videos/000027_29_cargo_tire_drop.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects. The crossing Jeep initially has one black spare tire with a silver wheel mounted on its rear door. This spare tire detaches from the rear-door mount, falls onto the road behind the Jeep and rolls a short distance. The Jeep continues forward with the empty rear mount exposed.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">At the start, a red two-door Jeep Wrangler has one large black spare tire with a silver wheel mounted centrally on its rear door. The Jeep drives slowly across the junction on a receding diagonal. This black spare tire detaches from the rear-door mount, falls onto the road behind the Jeep and rolls a short distance. The Jeep continues forward with the empty rear mount exposed. The vehicle is seen from its rear quarter, with its side clearly visible.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:2013_Jeep_Wrangler_Sahara,_Rear_Right,_04-10-2021.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article></section>
+<section id="construction" class="group" aria-labelledby="heading-construction"><h2 id="heading-construction">施工区域</h2><article class="case" id="case-28">
+<h3>近景道路维修：挖掘机、围挡与碎石面</h3>
+<video controls playsinline loop preload="none" poster="posters/000028_31_construction_site.jpg" aria-label="近景道路维修：挖掘机、围挡与碎石面" data-src="videos/000028_31_construction_site.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A quieter side road beside a large stone building, with a nearby pedestrian crossing and open space ahead. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects. A compact road repair site occupies the right roadside.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A compact road repair area occupies the right roadside. A yellow tracked excavator with its bucket lowered toward broken asphalt stands beside orange-and-white striped barricades and orange traffic cones. The work area remains stationary as the viewpoint slowly approaches.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Excavator_road_work_Corning_NY.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a></div></details>
+</article>
+<article class="case" id="case-30">
+<h3>道路施工区域：锥桶与临时围栏</h3>
+<video controls playsinline loop preload="none" poster="posters/000030_reference_construction_region_0.jpg" aria-label="道路施工区域：锥桶与临时围栏" data-src="videos/000030_reference_construction_region_0.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A forward-facing street view with a roadway and the surrounding urban environment.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A group of orange traffic cones with white reflective stripes are arranged along a temporary barrier made of a red and white striped pole, delineating a section of the road.</p></div><div class="source-links"></div></details>
+</article>
+<article class="case" id="case-31">
+<h3>道路施工区域：施工标志与围挡</h3>
+<video controls playsinline loop preload="none" poster="posters/000031_reference_construction_region_1.jpg" aria-label="道路施工区域：施工标志与围挡" data-src="videos/000031_reference_construction_region_1.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A forward-facing street view with a roadway and the surrounding urban environment.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">An orange diamond-shaped &#x27;ROAD WORK AHEAD&#x27; sign is mounted on a metal frame, with three horizontal orange and white striped temporary barriers positioned below it.</p></div><div class="source-links"></div></details>
+</article></section>
+<section id="multiple" class="group" aria-labelledby="heading-multiple"><h2 id="heading-multiple">双对象参考</h2><article class="case" id="case-29">
+<h3>双参考车：前后错开、并列展示侧身</h3>
+<video controls playsinline loop preload="none" poster="posters/000029_32_two_vehicles.jpg" aria-label="双参考车：前后错开、并列展示侧身" data-src="videos/000029_32_two_vehicles.mp4"></video>
+<details><summary>查看描述</summary><div class="caption"><h4>全局描述</h4><p lang="en">A broad sunny intersection with marked pedestrian crossings, palms and light-colored buildings. Natural daylight and photorealistic detail. The viewpoint moves slowly forward, keeping a safe distance from the subjects.</p></div><div class="caption"><h4>对象 A</h4><p lang="en">A single compact car. Both compact cars travel slowly from right to left across the junction in the same direction, one following the other at a safe distance. Both complete side profiles remain visible.</p></div><div class="caption"><h4>对象 B</h4><p lang="en">A single compact car. Both compact cars travel slowly from right to left across the junction in the same direction, one following the other at a safe distance. Both complete side profiles remain visible.</p></div><div class="source-links"><a href="https://commons.wikimedia.org/wiki/File:Blue_Volkswagen_Beetle_side_view.jpg" target="_blank" rel="noopener noreferrer">参考图来源 1</a> · <a href="https://commons.wikimedia.org/wiki/File:MINI_Classic_Tartan_Red_%281%29.jpg" target="_blank" rel="noopener noreferrer">参考图来源 2</a></div></details>
+</article></section>
+</main><script>
+const videos=[...document.querySelectorAll('video')];
+function loadVideo(video){if(!video.getAttribute('src')){video.src=video.dataset.src;video.preload='metadata';video.load();}}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){loadVideo(entry.target);observer.unobserve(entry.target);}},{rootMargin:'180px'});
+ videos.forEach(video=>observer.observe(video));
+}else{videos.forEach(loadVideo);}
+videos.forEach(video=>{video.addEventListener('play',()=>{videos.forEach(other=>{if(other!==video)other.pause();});});});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)videos.forEach(video=>video.pause());});
+</script></body></html>

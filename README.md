@@ -1,5 +1,7 @@
 # Box3D Video Demos
 
+- [32 reference, generated video and HDMap comparisons](https://spanko-o.github.io/box3d-validation/reference-480p-step500/)
+
 - [Construction barriers: reference image and generated video](https://spanko-o.github.io/box3d-validation/reference-results/#construction-barriers)
 
 - [Reference images and generated videos](https://spanko-o.github.io/box3d-validation/reference-results/)
