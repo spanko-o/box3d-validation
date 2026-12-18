@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从真实道路视频到车载货物掉落仿真。逐帧观察床垫、备胎和地毯卷如何离车、触地，查看 53 种三维货物。">
+<title>车载货物掉落仿真 · 驾驶场景实验室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./data.js"></script><script defer src="./app.js"></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 36 36"><path fill="#137267" stroke="none" d="M2 10 16 3l14 7-14 7zM2 13l13 6v14L2 26zm16 6 12-6v6l-6 3v8l-6 3z"/><path stroke="#e76932" stroke-width="2.7" d="M30 22v10m-4-4 4 4 4-4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.8"/></symbol>
+<symbol id="step" viewBox="0 0 24 24"><path d="M5 5v14l10-7zM19 5v14"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="car" viewBox="0 0 102 44">
+<path d="M4 33V19l14-3L31 5h32l16 12 15 3 4 5v8H4z" fill="#e3f0ec"/>
+<path d="M25 17l9-9h13v9zm26 0V8h10l12 9zM4 24h8m80 1h6M51 21h6"/>
+<circle cx="22" cy="34" r="7" fill="#fff"/><circle cx="77" cy="34" r="7" fill="#fff"/>
+<circle cx="22" cy="34" r="2"/><circle cx="77" cy="34" r="2"/>
+</symbol></defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg><use href="#logo"/></svg>驾驶场景实验室</a>
+<nav><a href="#replay">案例回放</a><a href="#method">仿真流程</a><a href="#library">货物图鉴</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><h1>车载货物掉落仿真</h1>
+<p>在真实道路视频里，模拟一件货物从随车行驶到脱落、触地的全过程。</p></div>
+<dl><div><dt>合成片段</dt><dd>1,000</dd></div><div><dt>载车轨迹</dt><dd>479</dd></div><div><dt>货物种类</dt><dd>53</dd></div></dl>
+</section>
+<section id="replay" aria-label="案例回放">
+<div id="cases" role="group" aria-label="选择案例"></div>
+<div id="player">
+<div class="viewer">
+<div class="screen"><video aria-label="仿真视频" muted playsinline loop preload="auto" disablepictureinpicture></video>
+<span class="tag">行车视角</span><button id="overlay" aria-label="播放或暂停"><svg><use href="#play"/></svg></button>
+<div id="status" role="status">正在加载视频…</div></div>
+<aside><div class="detail"><canvas width="640" height="364" aria-label="同一画面中的货物跟踪放大"></canvas><span class="tag"><svg><use href="#focus"/></svg>跟踪放大</span></div>
+<div class="note"><div class="phase"><i></i><strong id="phase"></strong><span id="frame"></span></div><p id="caption"></p></div>
+</aside>
+</div>
+<div class="tools">
+<button id="toggle" aria-label="播放"><svg><use href="#play"/></svg></button>
+<button id="prev" title="上一帧" aria-label="上一帧"><svg><use href="#step"/></svg></button>
+<button id="next" title="下一帧" aria-label="下一帧"><svg><use href="#step"/></svg></button>
+<div class="track"><div class="ticks"></div><input id="seek" aria-label="视频帧" type="range" value="0" min="0" max="56" step="1"></div>
+<span class="time"><b id="elapsed">0.0</b> / 5.7 s</span>
+<select id="rate" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1.0×</option></select>
+</div>
+</div>
+<div class="moments"><b>关键帧</b><div id="events"></div><small>点击定位并暂停 · 每秒 10 帧</small></div>
+</section>
+<section id="method" class="section">
+<div class="heading"><h2>掉落过程是怎样合成的？</h2></div>
+<p class="summary">GPT 负责设计筛选规则、编写仿真与合成脚本，并根据样片调整参数。批量运行时，CPU 执行同一套程序，每条片段的运动由物理引擎计算，无需逐条调用 GPT。</p>
+<div class="steps">
+<article>
+<svg viewBox="0 0 208 96" aria-hidden="true">
+<path class="light" d="M14 75h180M28 83h22m12 0h22m12 0h22m12 0h22m12 0h16"/>
+<use href="#car" x="53" y="32" width="102" height="44"/>
+<path class="hot" d="M55 26H44v11m0 30v11h11m96-52h11v11m0 30v11h-11M65 19h38m-5-5 5 5-5 5"/>
+</svg>
+<h3><span>01</span>找到合适的载车</h3>
+<p>从 nuPlan 行车视频中筛选连续可见的车辆。结合三维框轨迹、相机标定和自车位姿，逐帧对齐车身与路面。</p>
+</article>
+<article>
+<svg viewBox="0 0 208 96" aria-hidden="true">
+<path class="light" d="M14 75h180M28 83h22m12 0h22m12 0h22m12 0h22m12 0h16"/>
+<use href="#car" x="53" y="32" width="102" height="44"/>
+<path class="box" d="M83 18h32v18H83zm13 0v8h6v-8"/>
+<path class="hot" d="M78 36h43M72 9v17m-4-4 4 4 4-4m51-13v17m-4-4 4 4 4-4"/>
+</svg>
+<h3><span>02</span>放置三维货物</h3>
+<p>按车顶、车尾或皮卡货厢的可用空间匹配货物。改变尺寸、朝向和离边缘的距离，松脱前让货物随车运动。</p>
+</article>
+<article>
+<svg viewBox="0 0 208 96" aria-hidden="true">
+<path class="light" d="M14 75h180M28 83h22m12 0h22m12 0h22m12 0h22m12 0h16"/>
+<use href="#car" x="94" y="32" width="102" height="44"/>
+<path class="hot" stroke-dasharray="3 5" d="M141 29Q63 15 43 67"/>
+<path class="box" transform="rotate(-28 81 38)" d="M65 29h32v18H65zm13 0v8h6v-8"/>
+<path class="hot" d="M38 69h10m-15-3-5-4m24 4 5-4"/>
+</svg>
+<h3><span>03</span>解除固定，计算碰撞</h3>
+<p>货物继承随车运动的速度。PyBullet 根据重力、风阻、摩擦和碰撞，计算货物的位置与朝向。</p>
+</article>
+<article>
+<svg viewBox="0 0 208 96" aria-hidden="true">
+<path class="light" d="M14 75h180M28 83h22m12 0h22m12 0h22m12 0h22m12 0h16"/>
+<use href="#car" x="94" y="32" width="102" height="44"/>
+<path fill="#8daba3" stroke="none" d="M22 75h50l-13-8H12z"/>
+<path class="box" d="M38 56h32v18H38zm13 0v8h6v-8"/>
+<circle class="hot" cx="62" cy="25" r="7"/><path class="hot" d="M62 10v3m0 24v3M47 25h3m24 0h3M51 14l3 3m16 16 3 3m0-22-3 3M54 33l-3 3"/>
+</svg>
+<h3><span>04</span>合成画面并筛选</h3>
+<p>按原相机视角渲染货物，匹配局部亮度、颜色和阴影。检查悬浮、穿模、遮挡以及是否真正离车并触地。</p>
+</article>
+</div>
+<p class="limit">画面中的掉落为合成事件。仿真简化了车身的碰撞形状，床垫、地毯等也按刚体处理，未模拟软物体的形变。</p>
+</section>
+<section id="library" class="section">
+<div class="heading"><h2>货物图鉴 <em>53 种</em></h2><a class="download" href="./cargo.csv" download="货物种类清单.csv"><svg><use href="#download"/></svg>下载清单 CSV</a></div>
+<p class="summary">下方数量按最终训练清单统计。1,000 条片段中，车顶放置 672 条，车尾放置或外挂 229 条，皮卡货厢盖或斗沿放置 99 条。</p>
+<div class="filters"><div id="groups" role="group" aria-label="按种类筛选"></div>
+<label class="search"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="搜索货物" aria-label="搜索货物"></label></div>
+<div id="result" role="status"></div>
+<div id="grid"></div>
+</section>
+</main>
+<footer class="wrap"><span>道路影像与轨迹来自 nuPlan　·　物理仿真使用 PyBullet</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
