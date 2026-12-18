@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding LLM · 驾驶场景构建流程</title>
+<link rel="stylesheet" href="./layout.css">
+<script defer src="./road.js"></script><script defer src="./app.js"></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="step" viewBox="0 0 24 24"><path d="M18 5v14M6 5v14l9-7z"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M5 5v6h6M5 11a8 8 0 1 1 3 8"/></symbol>
+</defs></svg>
+<header><div class="wrap mast">
+<div class="brand">
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2154db"/><path d="M10 31c0-11 7-8 7-21m13 21c0-11-7-8-7-21" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M20 31v-9" stroke="white" stroke-width="2.6" stroke-dasharray="3 3"/><path d="M8 14h4M28 14h4" stroke="#9df2e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="8.5" r="3" fill="#9df2e2"/></svg>
+<h1>Coding LLM <span>驾驶场景构建流程</span></h1>
+</div>
+<div class="tools"><button class="sq rev" id="prev" aria-label="上一案例"><svg><use href="#right"/></svg></button>
+<label class="select"><select id="pick" aria-label="切换演示案例"></select><svg><use href="#right"/></svg></label>
+<button class="sq" id="next" aria-label="下一案例"><svg><use href="#right"/></svg></button>
+<button class="sq" id="full" aria-label="全屏演示" title="全屏演示"><svg><use href="#open"/></svg></button></div>
+</div></header>
+<main class="wrap">
+<div class="overview">
+ <div class="strap"><h2>从一句话到可控驾驶视频</h2><span>点击任一步骤，查看当前案例的构建记录</span></div>
+ <div id="flow" aria-label="构建步骤">
+ <button data-s="0">
+ <svg class="art" viewBox="0 0 100 76" aria-hidden="true">
+  <rect x="26" y="10" width="58" height="42" rx="11" fill="#d6e4fb" stroke="#7496d1"/><path fill="#fff" stroke="#30558e" d="M14 29q0-10 10-10h40q10 0 10 10v21q0 9-9 9H37L24 68v-9q-10 0-10-9Z"/>
+  <path d="M26 32h35M26 40h22m-22 8h29" stroke="#5987cf" stroke-width="3.1"/>
+  <circle cx="77" cy="48" r="13" fill="#377ae1" stroke="white"/><path d="M71 48h12m-5-5 5 5-5 5" stroke="#fff"/>
+ </svg>
+ <span><b><i>01</i>自然语言</b><small>描述场景与交互</small></span></button>
+ <button data-s="1" aria-pressed="true">
+ <svg class="art" viewBox="0 0 100 76" aria-hidden="true">
+  <rect x="12" y="12" width="65" height="50" rx="7" fill="#fff" stroke="#4052ac"/>
+  <path d="M13 23h63" stroke="#98a9e4"/><path d="M19 17.5h1m5 0h1m5 0h1" stroke="#667ada" stroke-width="3"/>
+  <path d="m31 33-9 8 9 8m19-16 9 8-9 8m-7-19-6 22" stroke="#395dce" stroke-width="3"/>
+  <path d="M64 39v-5m8 5v-5m8 5v-5M64 62v6m8-6v6m8-6v6m-20-25h-5m5 8h-5m5 8h-5m29-16h6m-6 8h6m-6 8h6" stroke="#455cd6"/>
+  <rect x="59" y="38" width="26" height="26" rx="5" fill="#395bdf" stroke="#203cb9"/><rect x="66" y="45" width="12" height="12" rx="2" fill="#bde1ff" stroke="#fff"/>
+ </svg>
+ <span><b><i>02</i>Coding LLM</b><small>创建对象，编排行为</small></span></button>
+ <button data-s="2">
+ <svg class="art" viewBox="0 0 100 76" aria-hidden="true">
+  <path fill="#d6f2ec" stroke="#42988b" d="m8 48 41-20 42 20-42 21Z"/><path fill="#edfdf9" stroke="#197c73" d="m8 39 41-21 42 21-42 21Z"/>
+  <path d="m23 32 41 20m12-20L36 53" stroke="#9addcf" stroke-width="10" stroke-linecap="butt"/>
+  <path d="m23 32 41 20m12-20L36 53" stroke="#fff" stroke-dasharray="3 4"/>
+  <path d="M35 52q25-12 10-20l-12-6" stroke="#176f71" stroke-width="2.6"/>
+  <circle cx="35" cy="52" r="3" fill="#fff" stroke="#176f71"/>
+  <path fill="#0e9987" stroke="#107668" d="M59 36c-6-7-12-12-12-19a12 12 0 0 1 24 0c0 7-6 12-12 19Z"/><circle cx="59" cy="17" r="4" fill="white"/>
+ </svg>
+ <span><b><i>03</i>场景引擎</b><small>匹配道路，执行与校验</small></span></button>
+ <button data-s="3">
+ <svg class="art" viewBox="0 0 100 76" aria-hidden="true">
+  <path fill="#f6e8d6" stroke="#b07b39" d="m9 48 42-20 40 20-41 21Z"/><path fill="#fffaf3" stroke="#d39a4d" d="m9 41 42-20 40 20-41 21Z"/>
+  <path d="m26 50 40-21m-28 27 40-21" stroke="#e6b56f" stroke-dasharray="4"/>
+  <g stroke="#a76424"><path fill="#ffd28b" d="m28 23 29-14 15 8-29 14z"/><path fill="#ffefd3" d="M28 23v17l15 8V31Z"/><path fill="#ffb857" d="m43 31 29-14v17L43 48Z"/><path d="M57 10v16L28 40m29-14 15 8" stroke-dasharray="3 3"/></g>
+  <path d="M27 13h-8v8m62 4v-8h-6M20 42v8h6m45 2h9v-8" stroke="#bd7726" stroke-width="2.5"/>
+ </svg>
+ <span><b><i>04</i>模型条件</b><small>轨迹、文本与可选参考图</small></span></button>
+ <button data-s="4">
+ <svg class="art" viewBox="0 0 100 76" aria-hidden="true">
+  <rect x="20" y="10" width="67" height="47" rx="7" fill="#e6ddfc" stroke="#9b80d0"/><rect x="12" y="18" width="67" height="46" rx="6" fill="#fcfbff" stroke="#64538f"/>
+  <path d="M13 43h65v14H13Z" fill="#e5ddfa"/><path d="M27 57 40 42h12l14 15Z" fill="#afa0d5"/><path d="M46 56V43" stroke="white" stroke-dasharray="3"/>
+  <path d="M13 25h65m-65 32h65" stroke="#64538f"/><path d="M20 21.5h51m-51 39h51" stroke-width="3" stroke="#9183b4" stroke-dasharray="3 6"/>
+  <circle cx="46" cy="41" r="12" fill="#7350c9"/><path d="M43 35v12l9-6Z" fill="white" stroke="#fff"/>
+ </svg>
+ <span><b><i>05</i>视频生成</b><small>按条件渲染驾驶画面</small></span></button>
+ </div>
+ <div class="request"><b>用户输入</b><p id="sentence">正在读取场景…</p><span id="category"></span></div>
+</div>
+<div id="work">
+ <section id="guide"><div class="title"><h3 id="guideTitle"></h3><button id="source"><svg><use href="#code"/></svg><span>查看程序</span></button></div>
+ <div id="detail"></div></section>
+ <section id="stage">
+ <div class="framebar"><div><b>同步回放</b><span id="city"></span></div><div><span>57 帧 · 8 fps</span><button id="expand"><svg><use href="#open"/></svg>放大</button></div></div>
+ <div class="screens">
+  <figure id="bev"><figcaption>BEV 轨迹</figcaption><canvas id="bird" aria-label="自车和新增对象的俯视轨迹"></canvas></figure>
+  <figure id="projection"><figcaption id="mapname">HDMap + 3D 框</figcaption><img id="map" alt=""><button class="layer" id="toggle" aria-pressed="true"><i></i>叠框</button></figure>
+  <figure id="movie"><figcaption>生成视频</figcaption><img id="rgb" alt=""><button id="largeVideo" aria-label="放大视频" title="放大视频"><svg><use href="#open"/></svg></button></figure>
+  <div id="wait">加载回放…</div>
+ </div>
+ <div class="player">
+  <button class="pb" id="playPause" aria-label="播放"><svg><use href="#play"/></svg></button>
+  <button class="rev" id="back" aria-label="上一帧" title="上一帧"><svg><use href="#step"/></svg></button>
+  <button id="forward" aria-label="下一帧" title="下一帧"><svg><use href="#step"/></svg></button>
+  <div class="clock"><b id="now">0.00</b> / 7.00 s</div>
+  <div class="track"><input type="range" min="0" max="56" step="1" value="0" id="seek" aria-label="回放进度"><div id="marks"></div></div>
+  <select aria-label="倍速" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+ </div>
+ <div id="eventbar"></div>
+ </section>
+</div>
+<section id="evidence"></section>
+<footer><span>本页回放已完成的实验。场景程序由 GPT 在对话中编写，真实道路、相机和自车轨迹来自 nuPlan。</span><button id="first">回到流程图 ↑</button></footer>
+</main>
+<dialog id="modal"><div class="dialoghead"><h3 id="modTitle"></h3><button id="dismiss" class="sq" aria-label="关闭"><svg><use href="#close"/></svg></button></div><div id="contents"></div></dialog>
+</body></html>
