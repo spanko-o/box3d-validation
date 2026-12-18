@@ -10,7 +10,7 @@ const labels=['解除固定','离车','触地']
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let current, frame=-1, requested=0, pending=true
 const allButtons=(id,n)=>Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
-$('cases').innerHTML=cases.map((c,i)=>`<button data-case="${i}">${sprite(items.findIndex(x=>x[1]===c.file))}<b>${c.title}</b><small>${c.mount}</small><span class="number">0${i+1}</span></button>`).join('')
+$('cases').innerHTML=cases.slice(0,3).map((c,i)=>`<button data-case="${i}">${sprite(items.findIndex(x=>x[1]===c.file))}<b>${i===0?'车顶滑落':c.title}</b><small>${c.mount}</small><span class="number">0${i+1}</span></button>`).join('')
 function draw(t){
  if(pending || video.readyState<2)return
  const f=Math.max(0,Math.min(56,Math.floor(t*10+.0001)))
@@ -53,7 +53,12 @@ function controls(){
 function load(n){
  current=cases[n]
  pending=true
- allButtons('cases',n)
+ const options=[0,3,4], group=options.includes(n)?0:n
+ allButtons('cases',group)
+ $('variants').hidden=group!==0
+ $('variants').innerHTML=group===0?options.map(j=>`<button data-variant="${j}" aria-pressed="${j===n}">${cases[j].title}</button>`).join(''):''
+ video.setAttribute('aria-label',current.mount+' · '+current.title+'掉落')
+
  frame=-1; requested=0
  $('status').hidden=false
  $('status').textContent='正在加载视频…'
@@ -65,7 +70,7 @@ function load(n){
  document.querySelector('.ticks').innerHTML=current.frames.map(f=>`<i style="left:${100*f/56}%"></i>`).join('')
  video.pause()
  video.muted=true
- video.src='./'+current.file+'.webm'
+ video.src='./'+current.file+'.webm?v=early2'
  video.defaultPlaybackRate=Number($('rate').value)
  video.load()
 }
@@ -90,6 +95,7 @@ $('seek').oninput=e=>seek(+e.target.value)
 $('prev').onclick=()=>seek((video.seeking?requested:frame)-1)
 $('next').onclick=()=>seek((video.seeking?requested:frame)+1)
 $('events').onclick=e=>{const b=e.target.closest('button');if(b)seek(+b.dataset.f)}
+$('variants').onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.variant)}
 $('cases').onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.case)}
 if('requestVideoFrameCallback' in video){
  const onFrame=(_,meta)=>{

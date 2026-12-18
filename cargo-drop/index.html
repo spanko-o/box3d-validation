@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="从真实道路视频到车载货物掉落仿真。逐帧观察床垫、备胎和地毯卷如何离车、触地，查看 53 种三维货物。">
+<meta name="description" content="从真实道路视频到车载货物掉落仿真。逐帧观察纸箱、旅行箱、备胎、收纳箱和电缆盘如何离车、触地，查看 53 种三维货物。">
 <title>车载货物掉落仿真 · 驾驶场景实验室</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./style.css">
-<script defer src="./data.js"></script><script defer src="./app.js"></script>
+<link rel="stylesheet" href="./style.css?v=early2">
+<script defer src="./data.js?v=early2"></script><script defer src="./app.js?v=early2"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -31,8 +31,8 @@
 <main class="wrap">
 <section class="intro">
 <div><h1>车载货物掉落仿真</h1>
-<p>在真实道路视频里，模拟一件货物从随车行驶到脱落、触地的全过程。</p></div>
-<dl><div><dt>合成片段</dt><dd>1,000</dd></div><div><dt>载车轨迹</dt><dd>479</dd></div><div><dt>货物种类</dt><dd>53</dd></div></dl>
+<p>早期样片选自三段实拍道路视频。第一段可切换三种货物，比较它们的落地姿态。</p></div>
+<dl><div><dt>批量合成片段</dt><dd>1,000</dd></div><div><dt>载车轨迹</dt><dd>479</dd></div><div><dt>货物种类</dt><dd>53</dd></div></dl>
 </section>
 <section id="replay" aria-label="案例回放">
 <div id="cases" role="group" aria-label="选择案例"></div>
@@ -42,7 +42,7 @@
 <span class="tag">行车视角</span><button id="overlay" aria-label="播放或暂停"><svg><use href="#play"/></svg></button>
 <div id="status" role="status">正在加载视频…</div></div>
 <aside><div class="detail"><canvas width="640" height="364" aria-label="同一画面中的货物跟踪放大"></canvas><span class="tag"><svg><use href="#focus"/></svg>跟踪放大</span></div>
-<div class="note"><div class="phase"><i></i><strong id="phase"></strong><span id="frame"></span></div><p id="caption"></p></div>
+<div class="note"><div class="phase"><i></i><strong id="phase"></strong><span id="frame"></span></div><p id="caption"></p><div id="variants" role="group" aria-label="同一场景切换货物"></div></div>
 </aside>
 </div>
 <div class="tools">
@@ -102,11 +102,11 @@
 <p>按原相机视角渲染货物，匹配局部亮度、颜色和阴影。检查悬浮、穿模、遮挡以及是否真正离车并触地。</p>
 </article>
 </div>
-<p class="limit">画面中的掉落为合成事件。仿真简化了车身的碰撞形状，床垫、地毯等也按刚体处理，未模拟软物体的形变。</p>
+<p class="limit">画面中的掉落为合成事件。仿真简化了车身的碰撞形状，纸箱等物体按刚体处理，未模拟挤压形变。早期样片还人工校准了支撑位置或光照。</p>
 </section>
 <section id="library" class="section">
 <div class="heading"><h2>货物图鉴 <em>53 种</em></h2><a class="download" href="./cargo.csv" download="货物种类清单.csv"><svg><use href="#download"/></svg>下载清单 CSV</a></div>
-<p class="summary">下方数量按最终训练清单统计。1,000 条片段中，车顶放置 672 条，车尾放置或外挂 229 条，皮卡货厢盖或斗沿放置 99 条。</p>
+<p class="summary">上方回放来自早期试验，图鉴按后续批量合成的训练清单统计。1,000 条片段中，车顶放置 672 条，车尾放置或外挂 229 条，皮卡货厢盖或斗沿放置 99 条。</p>
 <div class="filters"><div id="groups" role="group" aria-label="按种类筛选"></div>
 <label class="search"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="搜索货物" aria-label="搜索货物"></label></div>
 <div id="result" role="status"></div>
