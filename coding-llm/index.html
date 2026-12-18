@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coding LLM · 驾驶场景构建流程</title>
-<link rel="stylesheet" href="./layout.css">
-<script defer src="./road.js"></script><script defer src="./app.js"></script>
+<link rel="stylesheet" href="./layout.css?v=18">
+<script defer src="./road.js"></script><script defer src="./app.js?v=18"></script>
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
 <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -20,7 +20,7 @@
 <header><div class="wrap mast">
 <div class="brand">
 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2154db"/><path d="M10 31c0-11 7-8 7-21m13 21c0-11-7-8-7-21" stroke="white" stroke-width="2.7" stroke-linecap="round"/><path d="M20 31v-9" stroke="white" stroke-width="2.6" stroke-dasharray="3 3"/><path d="M8 14h4M28 14h4" stroke="#9df2e2" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="8.5" r="3" fill="#9df2e2"/></svg>
-<h1>Coding LLM <span>驾驶场景构建流程</span></h1>
+<h1>Coding LLM <span>驾驶场景构建流程</span></h1><span class="tally">6 类 · 18 例</span>
 </div>
 <div class="tools"><button class="sq rev" id="prev" aria-label="上一案例"><svg><use href="#right"/></svg></button>
 <label class="select"><select id="pick" aria-label="切换演示案例"></select><svg><use href="#right"/></svg></label>
@@ -99,7 +99,7 @@
  </section>
 </div>
 <section id="evidence"></section>
-<footer><span>本页回放已完成的实验。场景程序由 GPT 在对话中编写，真实道路、相机和自车轨迹来自 nuPlan。</span><button id="first">回到流程图 ↑</button></footer>
+<footer><span>17 个案例由 GPT 编排，R14 为历史补充案例。道路、相机和自车轨迹来自 nuPlan。</span><button id="first">回到流程图 ↑</button></footer>
 </main>
 <dialog id="modal"><div class="dialoghead"><h3 id="modTitle"></h3><button id="dismiss" class="sq" aria-label="关闭"><svg><use href="#close"/></svg></button></div><div id="contents"></div></dialog>
 </body></html>

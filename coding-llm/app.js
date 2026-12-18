@@ -7,6 +7,11 @@ const initURL=new URL(location.href)
 const names=['自然语言需求','事件程序','选路与执行','模型输入','视频生成']
 const docs=['查看原文','查看程序','查看计划','查看清单','查看规格']
 const explanation={
+12:['行人 / 行人 / 行人','三人向右过街，其中一人停步再继续。','给三人设置不同步速。P2 停稳后等待半秒再走，其余两人继续前行。','看 P2 是否停步，另外两人能否各自保持原来的步速。'],
+16:['领头人 / 行人 / 行人 / 行人 / 末位行人','五人错峰向右过街，末位跟随领头人。','五人各走一条轨迹。P3、P4 错时出发，P5 等领头人走出 1.5 米后再跟上。','比较人群的步速和间距，观察最后一人何时跟上。'],
+21:['厢式车 / 行人','行人在厢式车后等候两秒，再向左走出。','把行人放在停靠的厢式车后，确保起步前完全被挡住。行人迈步后还要走一段才露出。','观察行人先被车遮住、再从车侧走出的过程。'],
+26:['厢式车 / 行人 / 轿车','行人从车后现身，来车在横道前停车。','行人从厢式车后向左走。起步 1.62 秒后，轿车开始减速，目标速度降为零。','检查行人何时露出，轿车有没有在到达横道前减速停车。'],
+R14:['越野车','越野车尾门上的备胎脱落，车辆继续行驶。','历史案例沿用载车轨迹。在车上绑定初态参考图，并在对象文本里描述备胎松脱、落地和尾门空出的过程。','观察备胎与尾门分离后是否在路面继续运动，尾门上有无残留。'],
 31:['狗 / 轿车','狗先通过，轿车在交点前减速。','GPT 创建狗和轿车两个对象，分别指定横穿和直行路线。轿车先减速让行，再恢复车速。','检查轿车减速后，狗是否已从车前通过，再观察轿车何时恢复车速。'],
 33:['狗','横穿途中停稳 0.4 秒后再走。','先把目标速度设为零，等狗真正停稳后再计时。这样停留时间不会被减速过程占用。','对照停稳和重新起步两个时刻，观察腿部动作和身体位移。'],
 35:['第一只猪 / 第二只猪','先后起步，两只小猪各有轨迹。','同一张参考图绑定两个对象 ID。第一只先走，第二只延迟出发，各自采用独立速度。','观察两只小猪的起步顺序、个体数量和运动方向。'],
@@ -24,9 +29,9 @@ const explanation={
 let info=null,data=null,movies={},catalog=[],frame=0,stage=1,boxes=true,playing=false,timer,job=0,ready=false,controller
 const key=o=>`<b class="key" style="--tag:${o.color}">${o.id}</b>`
 const label=t=>`<div class="eyebrow">${t}</div>`
-const mapRoute={W:'右向左横穿',C:'行驶车道',L:'左侧',R:'右侧'}
+const mapRoute={X:'左向右横穿',B:'遮挡车位',W:'右向左横穿',C:'行驶车道',L:'左侧',R:'右侧'}
 function actor(o,i,type){
- const name=info[0].split(' / ')[i],d=o.draft
+ const name=info[0].split(' / ')[i],d=o.draft||[]
  const photo=o.ref?`<button class="thumb" data-img="${i}" title="查看绑定给 ${o.id} 的参考图"><span>${o.ref.role==='initial_state'?'初态图':'参考图'}</span><img alt="${name}参考图" src="./${data.num}/${o.ref.img}"></button>`:'<span class="trailing">仅文本</span>'
  let detail=`<span class="desc">${d[4]?d[4]+' m/s':'静止'}</span>${photo}`
  if(type==='plan')detail=`<span class="desc">${mapRoute[d[2]]||d[2]} → ${o.route}</span><span class="trailing">${o.distance.toFixed(1)} m</span>`
@@ -36,7 +41,7 @@ function actor(o,i,type){
 }
 const roles=type=>data.actors.map((o,i)=>actor(o,i,type)).join('')
 function actionText(action){
- if(!action)return data.num===33?'已停稳':'并线完成'
+ if(!action)return [12,33].includes(data.num)?'已停稳':'并线完成'
  const [kind,id,n,t]=action
  if(kind==='change')return id+' '+(n==='R'?'右移':n==='L'?'左移':n==='C'?'并入中间车道':'并入 '+n)+' · '+t+' s'
  if(kind==='say')return '为 '+id+' 写入掉落描述'
@@ -48,23 +53,36 @@ function condition(c){
   case 'near':return c[1]+' 与 '+c[2]+' 接近至 '+c[3]+' m'
   case 'settled':return '并线完成 '+c[2]+' s 后'
   case 'rest':return '停稳 '+c[2]+' s 后'
-  case 'after':return '掉落提示 '+c[2]+' s 后'
+  case 'distance':return c[1]+' 走出 '+c[2]+' m'
+  case 'after':return (c[1]==='out'?'行人起步 ':c[1]==='g1'?'停稳 ':'掉落提示 ')+c[2]+' s 后'
  }
  return esc(c.join(' '))
 }
 function actions(){
- const r=data.draft[3]
+ const r=data.walk?data.plan.events.filter(e=>e[2].length):data.draft[3]
  if(!r.length)return '<div class="summary">沿初始路径和速度执行，无额外事件触发。</div>'
  return r.map(([tag,c,acts])=>{
   const i=data.events.findIndex(e=>e.id===tag)
   return `<button class="action" data-ev="${i}" title="跳到实际触发帧"><span class="when">${condition(c)}</span>${icon('arrow')}<span>${actionText(acts[0])}</span></button>`
  }).join('')
 }
+const historicalNames=['场景描述','载车条件','历史轨迹','模型输入','视频生成']
+const labels=list('#flow button span').map(x=>x.innerHTML)
+function layoutType(d){
+ const historic=['场景描述','载车条件','历史轨迹']
+ const details=['说明掉落事件','绑定初态与描述','回放道路与运动']
+ list('#flow button span').forEach((el,i)=>{
+  el.innerHTML=d.historic&&i<3?`<b><i>0${i+1}</i>${historic[i]}</b><small>${details[i]}</small>`:labels[i]
+ })
+ document.querySelector('.request b').textContent=d.historic?'场景说明':'用户输入'
+ document.querySelector('.strap h2').textContent=d.historic?'历史案例 · 尾门备胎脱落':'从一句话到可控驾驶视频'
+ $('guide').classList.toggle('crowd',!!d.walk)
+}
 function guide(){
  const d=data,s=d.stats
  list('#flow button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===stage)))
- $('guideTitle').innerHTML=`<i>0${stage+1}</i>${names[stage]}`
- $('source').innerHTML=icon('code')+docs[stage]
+ $('guideTitle').innerHTML=`<i>0${stage+1}</i>${(d.historic?historicalNames:names)[stage]}`
+ $('source').innerHTML=icon('code')+(d.historic?['查看描述','查看绑定','查看轨迹','查看清单','查看规格'][stage]:d.walk&&stage===1?'查看程序':docs[stage])
  const html=[
  ()=>`<p>从原文提取参与者、运动关系和先后顺序。GPT 按需创建对象，组合动作和触发条件。样例按事件类别归档，编排时无需先选交互模板。</p>
  ${label('交互要求')}<div class="summary">${info[1]}</div>
@@ -82,13 +100,44 @@ function guide(){
  ${label('本次生成')}<div class="stats"><div><strong>832 × 480</strong>分辨率</div><div><strong>57</strong>帧</div><div><strong>8</strong>fps</div></div>
  ${label('看画面时重点检查')}<div class="summary">${info[3]}</div><p><button class="link" id="seeMovie">放大成片 ${icon('open')}</button></p>`
  ]
+ if(d.walk){
+  html[2]=()=>`<p>沿用首轮选中的真实路段，调整行人的起点、步速和触发条件。在 32 Hz 下重算轨迹，复核间距、时序和遮挡。</p>
+  ${label('路线与行程')}${roles('plan')}<p>${d.city} · ${d.road}，最小框距 ${d.gap} 米。</p>`
+ }
+ if(d.historic){
+  html[0]=()=>`<p>这条历史样例用于观察后视跟车场景中的备胎脱落。保留原始车辆运动和当时的输入条件。</p>${label('事件要求')}<div class="summary">${info[1]}</div>${label('载车尺寸 · 长 × 宽 × 高')}${roles('size')}`
+  html[1]=()=>`<p>${info[2]}</p>${label('对象与图像')}${roles('text')}${label('控制方式')}<div class="summary">只给载车一个框。备胎没有独立轨迹，也没有逐帧掉落指令。</div>`
+  html[2]=()=>`<p>使用原始载车、相机与自车轨迹，按历史位姿和匹配到的道路地图重建 BEV。</p>${label('三维框轨迹')}${roles('size')}<p>前视投影和 BEV 都追踪同一辆越野车，画面中的备胎运动由视频模型生成。</p>`
+ }
  $('detail').innerHTML=html[stage]()
  if($('inputDemo'))$('inputDemo').onclick=toggleLayer
  if($('seeMovie'))$('seeMovie').onclick=()=>zoom(true)
  $('guide').classList.toggle('many',d.actors.length>4)
 }
+function specificEvidence(d){
+ if(d.historic){
+  $('evidence').innerHTML=`<div class="proof"><h3>备胎如何脱落？</h3><p>初态参考图给出越野车及尾门上的备胎，对象文本要求备胎离开尾门、落地后滚动。点击回放可对照同一时刻的载车框和画面。</p><button class="link" data-frame="27">查看约 3.4 秒的画面 ${icon('arrow')}</button></div><div class="aside"><h3>历史补充案例</h3><p>R14 来自此前的正后方跟车实验。这里展示保存下来的输入和结果，未使用本轮 GPT 场景程序或候选选路记录。</p></div>`
+  return
+ }
+ const occ=d.occlusion[0],times=d.events
+ let fact,jumps=[]
+ if(occ){
+  fact=`行人从 ${sec(occ.trigger/8)} 开始移动，在 ${sec(occ.clear_from/8)} 达到可见判据。起步和从车后露出分别检查。`
+  if(d.num===26)fact+=' 去掉轿车减速指令后，对照轨迹在 '+sec(d.noBrake)+' 首次发生框重叠。'
+  jumps=[[occ.trigger,'行人起步'],[occ.clear_from,'查看露出']]
+ }else if(d.num===12){
+  fact='P2 在 '+sec(times[1].seconds)+' 停稳，等待半秒后重新迈步。另外两名行人按各自步速继续前行。'
+  jumps=[[times[1].frame,'停稳'],[times[2].frame,'继续行走']]
+ }else{
+  fact='P3 和 P4 按时间起步。P5 等领头人位移达到 1.5 米再出发，实际触发时刻为 '+sec(times[2].seconds)+'。'
+  jumps=[[times[0].frame,'第三人起步'],[times[2].frame,'末位起步']]
+ }
+ $('evidence').innerHTML=`<div class="proof"><h3>${occ?'起步和露出相隔多久？':'行人怎样错开步伐？'}</h3><p>${fact}</p><div class="jump">${jumps.map(([f,t])=>`<button data-frame="${f}" class="link">${t} ${icon('arrow')}</button>`).join('')}</div></div>
+ <div class="aside"><h3>后续编排建议 · 行人优先近景</h3><p>优先选择离自车较近的横道和遮挡点。让行人起步、停步或从车后露出时占据更多画面，同时保留正常体型、自然步速和完整的遮挡过程。</p></div>`
+}
 function comparison(){
  const c=data.compare,d=data
+ if(d.walk||d.historic)return specificEvidence(d)
  const band=(road,rec,ok)=>`<div class="band">
  <span class="name">${ok?'最终路段':'首个候选'} <em>${road}</em></span>
  <div class="range"><i style="left:${rec.enter*20}%;width:${(rec.exit-rec.enter)*20}%"></i><b style="left:${rec.arrival*20}%"></b></div>
@@ -126,7 +175,17 @@ function source(idx){
  ()=>section('inference.jsonl · 全局文本')+text(d.prompt)+section('对象文本与参考绑定')+d.actors.map((o,i)=>actor(o,i,'text')+text(o.caption)).join('')+section('几何与时序')+text('纯 HDMap、相机、真实自车轨迹、逐帧三维框。57 帧，832 × 480，8 fps。首末采样点相距 7 秒。')+([42,44].includes(d.num)?text('掉落时刻写入载车文本，没有额外的逐帧掉落开关。'):''),
  ()=>section('视频生成参数')+text('832 × 480，57 帧，8 fps，采样 50 步，CFG 5，几何 CFG 1，种子 42。')+section('回放说明')+text('当前播放已选成片的逐帧预览。地图与视频按同一帧号显示，事件刻度标注程序执行时间。')+text(info[3])
  ]
- show(names[idx],details[idx]())
+ if(d.walk){
+  details[1]=()=>section('行人重排 · 实际执行的事件程序')+text('每个对象拥有独立的 ID、路线和初速度。事件由触发条件和动作组成。下列数值来自本次重排后的计划。')+code(d.plan.actors.map(a=>JSON.stringify(a)).join('\n'))+section('事件规则')+code(d.plan.events.map(e=>JSON.stringify(e)).join('\n'))+section('场景描述')+text(d.plan.scene)
+ }
+ if(d.historic){
+  details[0]=()=>section('历史场景描述')+text(d.prompt)
+  details[1]=()=>section('整车初态参考')+roles('text')+text(d.actors[0].caption)
+  details[2]=()=>section('载车 A · 局部平面轨迹，单位为米')+text('历史记录覆盖 57 帧，每隔 8 帧列出一个坐标点。')+code(d.actors[0].xy.map((p,i)=>i%8===0?sec(i/8)+'    '+JSON.stringify(p.slice(0,2)):'').filter(Boolean).join('\n'))
+  details[3]=()=>section('历史全局文本')+text(d.prompt)+section('对象文本与载车初态图')+roles('text')+text(d.actors[0].caption)
+  details[4]=()=>section('历史视频生成参数')+text('832 × 480，57 帧，8 fps，采样 50 步，CFG 5，几何 CFG 1，种子 '+d.seed+'。')+section('回放说明')+text(info[3])
+ }
+ show((d.historic?historicalNames:names)[idx],details[idx]())
 }
 
 async function readFrames(id,k,signal){
@@ -144,7 +203,7 @@ async function readFrames(id,k,signal){
  if(frames.length!==57)throw Error('帧数有误')
  return frames
 }
-const frameLinks=frames=>frames.map(bytes=>URL.createObjectURL(new Blob([bytes],{type:'image/webp'})))
+const frameLinks=frames=>frames.map(bytes=>URL.createObjectURL(new Blob([bytes],{type:bytes[0]===255?'image/jpeg':'image/webp'})))
 function release(){
  for(const series of Object.values(movies))for(const url of series)URL.revokeObjectURL(url)
 }
@@ -216,11 +275,12 @@ async function switchCase(id){
   const load=k=>read(id+'/'+k+'.json',signal)
   const d=await load('data')
   if(n!==job)return
-  data=d;info=explanation[id]
+  data=d;info=explanation[id];layoutType(d)
   $('sentence').textContent=d.text;$('category').textContent=d.category
-  $('city').textContent=d.city+' · '+d.road
+  $('city').textContent=d.city+' · '+(d.historic?'历史案例':d.road)
   $('source').disabled=false
   $('eventbar').innerHTML=d.events.length?'<span title="以 32 Hz 执行，点击跳到对应的 8 fps 采样帧">实际触发 · 32 Hz</span>'+d.events.map((e,i)=>`<button data-ev="${i}" title="程序执行时刻 ${e.seconds} s">${sec(e.seconds)}　${actionText(e.do[0])}</button>`).join(''):'<span>按初始运动状态连续执行，全程没有额外触发事件。</span>'
+  if(d.historic)$('eventbar').innerHTML='<span>历史载车轨迹 · 无独立掉落物框</span>'
   $('marks').innerHTML=d.events.map(e=>`<i style="left:${100*e.frame/56}%"></i>`).join('')
   guide();comparison();draw();setURL(id)
   const [map,road,rgb]=await Promise.all(['map','road','rgb'].map(k=>readFrames(id,k,signal)))
@@ -277,7 +337,7 @@ document.addEventListener('keydown',e=>{
 })
 new ResizeObserver(draw).observe($('bev'))
 async function init(){
- catalog=await read('catalog.json')
+ catalog=await read('catalog.json?v=18')
  const groups=new Map()
  for(const r of catalog){
   if(!groups.has(r.category)){
@@ -286,7 +346,7 @@ async function init(){
   groups.get(r.category).append(new Option(r.id+'　'+r.title,r.id))
  }
  const id=initURL.searchParams.get('case')
- await switchCase(catalog.some(r=>r.id===id)?id:catalog[0].id)
+ await switchCase(catalog.some(r=>r.id===id)?id:'31')
 }
 init().catch(e=>{$('wait').textContent='场景读取失败，请刷新重试。';console.error(e)})
 
