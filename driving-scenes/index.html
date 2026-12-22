@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长尾驾驶场景 · 同步回放</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#086957"/><path stroke="#F4FFF7" stroke-width="2.1" stroke-linecap="round" d="M7 24L13 8M25 24L19 8M16 23V19M16 14V11"/></svg><span>驾驶场景实验室</span><span class="brandNote">长尾事件 · 同步回放</span></div>
+  <div class="progress"><span class="live" id="live">已发布</span><span id="total">正在加载</span></div>
+</div></header>
+<main class="wrap">
+
+  <nav id="switcher" aria-label="场景类别"></nav>
+  <section class="choose"><div class="scenes">
+    <button id="back" aria-label="上个场景">‹</button><select id="scene" aria-label="场景"></select><button id="forward" aria-label="下个场景">›</button>
+  </div><div id="variants" hidden aria-label="道路与参考条件"></div>
+  <label id="soloCtrl"><input type="checkbox" id="only">只看视频</label></section>
+  <section id="stage" aria-busy="true">
+    <div class="question"><b>场景需求</b><span id="request">正在加载地图</span></div>
+    <div id="panes">
+      <article id="a"><div class="bar"><h2>前视条件<small>HDMap + 3D 框</small></h2><button data-pane="a" title="放大前视条件" aria-label="放大前视条件"></button></div><div class="display"><canvas id="front" width="1664" height="960" aria-label="前视地图与 3D 框"></canvas></div></article>
+      <article id="b"><div class="bar"><h2>俯视轨迹<small>BEV</small></h2><div class="options"><label><input type="checkbox" id="zoom" checked>近景</label><label><input type="checkbox" id="trail" checked>轨迹</label><button data-pane="b" title="放大俯视图" aria-label="放大俯视图"></button></div></div><div class="display"><canvas id="bev" width="1664" height="960" aria-label="俯视轨迹"></canvas></div></article>
+      <article id="c"><div class="bar"><h2><span id="labelC">生成视频</span><small id="descC"></small></h2><div class="options"><a id="raw" hidden download>下载原片</a><button data-pane="c" title="放大生成视频" aria-label="放大生成视频"></button></div></div><div class="display"><canvas id="video" width="832" height="480" aria-label="已生成视频"></canvas>
+        <div id="waiting"><svg width="43" height="43" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="7"/><path d="M20 17L31 24L20 31Z"/></svg><strong id="state">正在加载视频</strong><small id="hint">正在读取同步画面</small></div></div></article>
+    </div>
+    <div class="transport"><div class="buttons">
+      <button id="play" title="播放或暂停（空格）" disabled></button>
+      <button id="prev" aria-label="上一帧" title="上一帧（左方向键）"><svg viewBox="0 0 20 20" width="17" height="17"><path d="M4 3H6V17H4ZM16 3L7 10L16 17Z"/></svg></button>
+      <button id="next" aria-label="下一帧" title="下一帧（右方向键）"><svg viewBox="0 0 20 20" width="17" height="17"><path d="M16 3H14V17H16ZM4 3L13 10L4 17Z"/></svg></button>
+      <span id="time">0.00 s</span></div>
+      <input id="seek" type="range" min="0" max="56" step="1" value="0" aria-label="定位视频帧">
+      <div class="rate"><span id="frame">01 / 57</span>
+        <select aria-label="播放速度" id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+    </div>
+    <div class="summary"><div class="legend"><span>自车</span><span>事件对象</span><span>普通交通</span><span id="yield">响应车辆</span></div><span id="detail">点选框可查看对象速度</span></div>
+  </section>
+  <footer><span id="stats"></span><span>832 × 480　·　8 帧/秒　·　57 帧</span></footer>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script src="projection.js"></script><script src="player.js"></script>
+</body></html>
